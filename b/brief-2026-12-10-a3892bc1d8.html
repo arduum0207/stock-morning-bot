@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 종목 브리핑</title>
+<style>
+  :root { --up:#d23f31; --down:#1f6fd6; --ink:#1a1a1a; --sub:#6b7280; --line:#e5e7eb; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+    line-height:1.55; }
+  .wrap { max-width:680px; margin:0 auto; padding:20px 16px 48px; }
+  header { padding:8px 4px 16px; border-bottom:2px solid var(--ink); margin-bottom:18px; }
+  header h1 { font-size:22px; margin:0 0 4px; letter-spacing:-0.3px; }
+  header .date { color:var(--sub); font-size:13px; }
+  .signal { background:#fff; border:1px solid var(--line); border-left:4px solid var(--ink);
+    border-radius:8px; padding:12px 14px; margin-bottom:22px; font-size:14px; }
+  .section-head { font-size:13px; font-weight:700; color:var(--sub); letter-spacing:0.4px;
+    margin:0 0 10px; padding-left:2px; }
+  .market { margin-bottom:28px; }
+  .strip { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .strip .q { flex:1 1 30%; min-width:100px; background:#fff; border:1px solid var(--line);
+    border-radius:8px; padding:8px 10px; }
+  .strip .q .k { font-size:11.5px; color:var(--sub); }
+  .strip .q .v { font-size:15px; font-weight:700; }
+  .strip .q .d { font-size:11.5px; }
+  .up { color:var(--up); } .down { color:var(--down); } .flat { color:var(--sub); }
+  .cal { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line);
+    border-radius:10px; overflow:hidden; font-size:12.5px; margin-bottom:10px; }
+  .cal th, .cal td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); }
+  .cal th { background:#f0f2f5; color:var(--sub); font-weight:600; font-size:11.5px; }
+  .cal tr:last-child td { border-bottom:none; }
+  .cal td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .cal td.why { color:#374151; font-size:12px; background:#fafbfc; padding:2px 10px 8px; }
+  .ticker-group { margin-bottom:26px; }
+  .ticker-head { display:flex; align-items:baseline; gap:8px; margin:0 0 10px; }
+  .ticker-head .name { font-size:17px; font-weight:700; }
+  .ticker-head .code { font-size:12px; color:var(--sub); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px;
+    padding:13px 15px; margin-bottom:9px; }
+  .card.relevant { border-color:#f0c000; border-left:4px solid #f0c000; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:7px; }
+  .tag { font-size:11px; padding:2px 8px; border-radius:999px; background:#eef1f5; color:#4b5563; }
+  .tag.pos { background:#fde8e6; color:var(--up); }
+  .tag.neg { background:#e6effb; color:var(--down); }
+  .tag.filing { background:#ece6fb; color:#6b46c1; }
+  .card a.title { color:var(--ink); font-weight:600; font-size:15px; text-decoration:none; }
+  .card a.title:hover { text-decoration:underline; }
+  .card .summary { color:#374151; font-size:13.5px; margin:6px 0 0; }
+  .card .meta { color:var(--sub); font-size:11.5px; margin-top:7px; }
+  footer { color:var(--sub); font-size:11.5px; text-align:center; margin-top:30px;
+    padding-top:14px; border-top:1px solid var(--line); }
+</style>
+<style data-copylinks>
+  button.copy { display:inline-flex; align-items:center; vertical-align:2px; margin-left:6px;
+    padding:1px 7px; font-size:11px; line-height:1.5; font-weight:400; color:#6b7280; background:#f0f2f5;
+    border:1px solid #e5e7eb; border-radius:999px; cursor:pointer; font-family:inherit;
+    -webkit-tap-highlight-color:transparent; }
+  button.copy.done { color:#15803d; background:#e7f6ec; border-color:#bfe5cb; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📈 오늘의 종목 브리핑</h1>
+    <div class="date">2026-12-10 (목) · 보유·관심 종목 9개</div>
+  </header>
+
+  <div class="signal">
+    <strong>오늘의 한 줄</strong> — 연준 매파적 추가 인상(4.00→4.25%, 내년 2회 더 예고)에 뉴욕증시 혼조, 반도체는 마이크론 급등(+11%)에 홀로 강세. 삼성전자는 19조원 역대 최대 M&amp;A(모덱서스 인수)로 AI 냉각 밸류체인 진출, 로블록스는 BofA 공격적 상향(목표가 $80)에 랠리 지속, 오라클은 12/14 실적 발표를 앞두고 센티먼트가 극단적으로 엇갈린다.
+  </div>
+
+  <div class="market">
+    <div class="section-head">🌐 오늘의 시장</div>
+
+    <div class="strip">
+      <div class="q"><div class="k">코스피</div><div class="v">5,260.88</div><div class="d down">-67.53 (-1.27%)</div></div>
+      <div class="q"><div class="k">코스닥</div><div class="v">724.63</div><div class="d down">-4.90 (-0.67%)</div></div>
+      <div class="q"><div class="k">원/달러</div><div class="v">1,319.0원</div><div class="d flat">-0.50 (-0.04%)</div></div>
+      <div class="q"><div class="k">미국채 10년</div><div class="v">4.953%</div><div class="d down">-0.055 (-1.09%)</div></div>
+      <div class="q"><div class="k">S&amp;P 500</div><div class="v">7,257.27</div><div class="d flat">+0.19 (+0.00%)</div></div>
+      <div class="q"><div class="k">나스닥</div><div class="v">24,063.38</div><div class="d up">+37.28 (+0.16%)</div></div>
+      <div class="q"><div class="k">다우</div><div class="v">50,735.17</div><div class="d flat">-3.63 (-0.01%)</div></div>
+      <div class="q"><div class="k">WTI</div><div class="v">$82.34</div><div class="d flat">+0.05 (+0.06%)</div></div>
+      <div class="q"><div class="k">브렌트유</div><div class="v">$90.11</div><div class="d down">-0.64 (-0.71%)</div></div>
+      <div class="q"><div class="k">국제 금</div><div class="v">$3,858.9</div><div class="d up">+61.8 (+1.63%)</div></div>
+      <div class="q"><div class="k">VIX</div><div class="v">20.73</div><div class="d down">-1.10 (-5.04%)</div></div>
+      <div class="q"><div class="k">비트코인</div><div class="v">$50,088</div><div class="d up">+2,793.7 (+5.91%)</div></div>
+      <div class="q"><div class="k">장단기 금리차(10Y-2Y)</div><div class="v">0.14%p</div><div class="d down">-0.04%p (12/9 기준)</div></div>
+      <div class="q"><div class="k">미국채 2년</div><div class="v">4.83%</div><div class="d up">+0.04%p (12/8 기준)</div></div>
+      <div class="q"><div class="k">달러인덱스</div><div class="v">124.59</div><div class="d flat">-0.03 (-0.02%, 12/4 기준)</div></div>
+    </div>
+
+    <div class="card relevant">
+      <div class="tags"><span class="tag">매크로</span><span class="tag neg">부정</span></div>
+      <a class="title" href="https://www.jasm.co.kr/news/view/327881/?sc=Naver" target="_blank" rel="noopener">美연준, 기준금리 0.25%p 인상…내년 2차례 더 시사</a><button type="button" class="copy" data-url="https://www.jasm.co.kr/news/view/327881/?sc=Naver">🔗 복사</button>
+      <p class="summary">연준이 4.00%→4.25%로 추가 인상을 단행하고 내년에도 2회 더 올릴 가능성을 시사하는 매파적 점도표를 내놨다. 한미 금리차는 1%p로 확대돼 한국은행 압박이 커진다. <strong>→ 삼성전자·SK하이닉스 등 코스피 전반에 밸류에이션 부담.</strong></p>
+      <div class="meta">jasm.co.kr · 12-10 06:08</div>
+    </div>
+
+    <div class="card relevant">
+      <div class="tags"><span class="tag">산업</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612100016&t=NN" target="_blank" rel="noopener">금리 인상에도 반도체주 '상승'...족쇄 풀린 마이크론 11%↑</a><button type="button" class="copy" data-url="http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612100016&t=NN">🔗 복사</button>
+      <p class="summary">마이크론이 자사주 매입 제한에서 풀려나며 11% 급등, 필라델피아 반도체지수가 3.29% 뛰며 금리 인상 충격을 상당 부분 상쇄했다. <strong>→ 삼성전자·SK하이닉스 메모리 밸류에이션 레퍼런스로 긍정적.</strong></p>
+      <div class="meta">wowtv · 12-10 06:04</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">정책</span><span class="tag neg">부정</span></div>
+      <a class="title" href="https://www.bntnews.co.kr/article/view/bnt202612100019" target="_blank" rel="noopener">엔비디아, 분기보고서 지각 제출…상장폐지 고비 넘겨</a><button type="button" class="copy" data-url="https://www.bntnews.co.kr/article/view/bnt202612100019">🔗 복사</button>
+      <p class="summary">엔비디아가 10-Q 마감 시한 직전 제출하며 상장폐지 리스크는 피했지만 재무 내부통제 논란은 지속. 젠슨 황은 연봉을 1달러로 삭감했고, 중국향 첨단 AI 반도체 공급은 중단한다고 밝혔다. AI 공급망 신뢰도에 대한 우려가 이어지는 모습이다.</p>
+      <div class="meta">bntnews · 12-10 06:56</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">산업</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://beincrypto.com/sp-500-inclusion-cheniere-passive-buying/?.tsrc=rss" target="_blank" rel="noopener">S&amp;P 500 Inclusion Could Force $11.7 Billion Into Cheniere Stock</a><button type="button" class="copy" data-url="https://beincrypto.com/sp-500-inclusion-cheniere-passive-buying/?.tsrc=rss">🔗 복사</button>
+      <p class="summary">셰니어에너지(LNG)가 12월 21일 S&amp;P500에 편입 확정. 인덱스 추종 패시브 자금 약 117억달러가 유입될 것으로 전망된다. <strong>→ 보유 중인 LNG에 단기 수급 호재.</strong></p>
+      <div class="meta">beincrypto · 12-05</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">매크로</span><span class="tag neg">부정</span></div>
+      <a class="title" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQQlV0NUZzbWpZZFhVWlRmTkZ1Y3VQYnV6SVJjb2ZrV042d3MzRHhWYTh2TEQwYlJmVTdtTmVfeXFPZGNtT1VkeUhDdGNGTVRQOTNleElGNE5zNmdGY0U5RVRxN0V4RndJT0JyMmZhY1hmV1dpcmd5NXlpdEQ2N0JuU3ZnMXFBa0dRZGhPSnRHaUpkeENWQ1pvZ2Q5TDNhbFdtem91Wg?oc=5" target="_blank" rel="noopener">ECB to hike rates on December 17 and again next quarter, economists say</a><button type="button" class="copy" data-url="https://news.google.com/rss/articles/CBMipAFBVV95cUxQQlV0NUZzbWpZZFhVWlRmTkZ1Y3VQYnV6SVJjb2ZrV042d3MzRHhWYTh2TEQwYlJmVTdtTmVfeXFPZGNtT1VkeUhDdGNGTVRQOTNleElGNE5zNmdGY0U5RVRxN0V4RndJT0JyMmZhY1hmV1dpcmd5NXlpdEQ2N0JuU3ZnMXFBa0dRZGhPSnRHaUpkeENWQ1pvZ2Q5TDNhbFdtem91Wg?oc=5">🔗 복사</button>
+      <p class="summary">ECB도 12월 17일 금리 인상에 나설 것이라는 전망이 확산 중. 연준에 이어 유럽까지 매파적으로 돌아서면 글로벌 긴축 동조화 우려가 커진다.</p>
+      <div class="meta">Reuters · 12-09 23:48</div>
+    </div>
+
+    <div class="section-head" style="margin-top:16px">📅 주요 경제지표 <span style="font-weight:400">(한국시간)</span></div>
+    <table class="cal">
+      <tr><th>일시</th><th>국가</th><th>지표</th><th class="num">실제</th><th class="num">컨센/예상</th></tr>
+      <tr><td>어제 04:00</td><td>미국</td><td>Fed 기준금리 결정</td><td class="num up">4.25%</td><td class="num">4.25%</td></tr>
+      <tr><td class="why" colspan="5">컨센서스와 일치했지만 점도표가 매파적(내년 2회 추가 인상 시사)이라 시장은 긴축 장기화로 받아들였다.</td></tr>
+      <tr><td>어제 08:00</td><td>한국</td><td>GDP (전기비/전년비)</td><td class="num up">1.1% / 3.5%</td><td class="num">1.0% / 3.4%</td></tr>
+      <tr><td class="why" colspan="5">컨센서스 소폭 상회. 수출 호조가 반영된 결과로 풀이.</td></tr>
+      <tr><td>오늘 22:30</td><td>미국</td><td>CPI / Core CPI (YoY)</td><td class="num">—</td><td class="num">3.7% / 2.9%</td></tr>
+      <tr><td class="why" colspan="5">Fed 인상 직후 발표되는 첫 CPI라 서프라이즈 여부에 따라 추가 인상 경로 기대가 바로 흔들릴 수 있다.</td></tr>
+      <tr><td>어제 00:00</td><td>미국</td><td>기존주택판매</td><td class="num down">3.49M (-6.2%)</td><td class="num">3.65M (-2.7%)</td></tr>
+      <tr><td class="why" colspan="5">컨센서스보다 더 크게 꺾였다. 고금리 장기화가 주택시장에 본격적으로 영향을 주는 신호.</td></tr>
+      <tr><td>어제 00:30</td><td>미국</td><td>원유재고</td><td class="num down">+236만배럴</td><td class="num">+150만배럴</td></tr>
+      <tr><td class="why" colspan="5">예상보다 큰 재고 증가로 유가에 하락 압력. 다만 당일 WTI·브렌트는 ±1% 내 소폭 변동에 그침.</td></tr>
+    </table>
+
+    <div class="section-head" style="margin-top:16px">🏛 주요 기업 실적 — 나온 결과</div>
+    <div class="card">
+      <div class="tags"><span class="tag">실적</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://www.cnbc.com/investingclub/2026/12/09/whats-behind-wednesdays-chip-rally-plus-a-bad-stock-good-company-debate.html" target="_blank" rel="noopener">브로드컴(AVGO), 12/9 장마감 후 실적 발표</a><button type="button" class="copy" data-url="https://www.cnbc.com/investingclub/2026/12/09/whats-behind-wednesdays-chip-rally-plus-a-bad-stock-good-company-debate.html">🔗 복사</button>
+      <p class="summary">관련 뉴스 흐름상 "실적 호조"로 전해지며 당일 반도체 랠리에 함께 기여했다는 평가다(EPS·가이던스 등 구체 수치는 이번 수집에는 잡히지 않았다 — 지어내지 않고 다음 회차에 확인). <strong>→ AI 인프라 수요가 견조하다는 신호로, 삼성전자·SK하이닉스 HBM 수요에 참고할 만하다.</strong></p>
+      <div class="meta">CNBC · 12-09</div>
+    </div>
+
+    <div class="section-head" style="margin-top:16px">🗓 주요 기업 실적 — 예정</div>
+    <table class="cal">
+      <tr><th>일자</th><th>기업</th><th>시점</th><th class="num">EPS 컨센</th><th class="num">작년 동기</th></tr>
+      <tr><td>12-10(오늘)</td><td><strong>Costco (COST)</strong></td><td>장마감 후</td><td class="num">$4.90</td><td class="num">$4.34 <span class="up">(+13%)</span></td></tr>
+      <tr><td>12-15</td><td>BHP Group (BHP)</td><td>—</td><td class="num">—</td><td class="num">—</td></tr>
+    </table>
+    <p style="font-size:12px;color:#6b7280;margin:-2px 0 0 2px;">※ 오라클(ORCL)은 보유 종목이라 아래 종목 섹션에서 별도로 다룬다.</p>
+  </div>
+
+  <div class="ticker-group">
+    <div class="ticker-head"><span class="name">삼성전자</span><span class="code">005930 · KR</span></div>
+
+    <div class="card relevant">
+      <div class="tags"><span class="tag filing">공시 · DART</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800008" target="_blank" rel="noopener">삼성전자 타법인주식및출자증권취득결정</a><button type="button" class="copy" data-url="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800008">🔗 복사</button>
+      <p class="summary">미국 데이터센터 냉각기업 모덱서스솔루션즈(Modexus Solutions)를 약 19~20조원에 인수하기로 결정 — 국내 기업 역사상 최대 규모 M&amp;A. 반도체에 이어 냉각설비까지 확보하며 AI 데이터센터 밸류체인 전체로 입지를 넓힌다. 인수대금은 삼성전자아메리카(미국법인) 출자를 통해 조달하는 구조.</p>
+      <div class="meta">DART · 12-09 · 관련 유상증자·종속회사 취득 공시 2건 동반 제출</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">실적</span></div>
+      <table class="cal" style="margin:0;">
+        <tr><th>기간</th><th class="num">매출 컨센</th><th class="num">영업이익 컨센</th><th class="num">EPS 컨센</th><th class="num">목표주가</th></tr>
+        <tr><td>2026.12</td><td class="num">220.2조원</td><td class="num">129.1조원</td><td class="num">15,236원</td><td class="num">462,857원</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="ticker-group">
+    <div class="ticker-head"><span class="name">SK하이닉스</span><span class="code">000660 · KR</span></div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">산업</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://it.chosun.com/news/articleView.html?idxno=3000000003013" target="_blank" rel="noopener">마이크론, 자사주 매입 제한 풀리자 11% 급등</a><button type="button" class="copy" data-url="https://it.chosun.com/news/articleView.html?idxno=3000000003013">🔗 복사</button>
+      <p class="summary">마이크론이 자사주 매입 제한에서 벗어나며 11% 급등, 미국 메모리·반도체주 전반이 동반 강세를 보였다. 금리 인상이라는 역풍 속에서도 메모리 업황에 대한 투자자 기대가 살아있다는 신호다.</p>
+      <div class="meta">조선비즈 · 12-10 06:06</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">실적</span></div>
+      <table class="cal" style="margin:0;">
+        <tr><th>기간</th><th class="num">매출 컨센</th><th class="num">영업이익 컨센</th><th class="num">EPS 컨센</th><th class="num">목표주가</th></tr>
+        <tr><td>2026.12</td><td class="num">128.1조원</td><td class="num">103.5조원</td><td class="num">115,246원</td><td class="num">2,959,048원</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="ticker-group">
+    <div class="ticker-head"><span class="name">한화에어로스페이스</span><span class="code">012450 · KR</span></div>
+
+    <div class="card relevant">
+      <div class="tags"><span class="tag">산업</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://magazine.hankyung.com/business/article/202612100441b" target="_blank" rel="noopener">한화, 美 해군 공급망 정조준…오스탈USA 인수 협상 본격화</a><button type="button" class="copy" data-url="https://magazine.hankyung.com/business/article/202612100441b">🔗 복사</button>
+      <p class="summary">종속회사 한화디펜스USA가 미국 조선사 오스탈USA 인수를 추진 중이며 주요 실사를 마치고 계약 조건을 조율하는 단계. 성사되면 미 해군 공급망에 직접 진입하는 교두보가 된다.</p>
+      <div class="meta">한국경제 · 12-10</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">긍정</span><span class="tag">수주</span></div>
+      <a class="title" href="https://www.g-enews.com/view.php?ud=20261210063212671fbbec65dfb_1" target="_blank" rel="noopener">한화에어로스페이스, 노르웨이에 671억 원 규모 K9 시뮬레이터 4대 공급</a><button type="button" class="copy" data-url="https://www.g-enews.com/view.php?ud=20261210063212671fbbec65dfb_1">🔗 복사</button>
+      <p class="summary">노르웨이 육군의 K9 바이다르 자주포 훈련용 시뮬레이터 4대 공급 계약(약 671억원)을 수주. 완제품 외 훈련체계·부가장비 수출까지 포트폴리오를 넓히는 흐름.</p>
+      <div class="meta">글로벌이코노믹 · 12-10</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">중립</span><span class="tag">우주</span></div>
+      <a class="title" href="https://www.sportsseoul.com/news/read/1654454?ref=naver" target="_blank" rel="noopener">한화·KAI·이노스페이스 '삼각편대' 떴다…한국판 스페이스X, 상업화는</a><button type="button" class="copy" data-url="https://www.sportsseoul.com/news/read/1654454?ref=naver">🔗 복사</button>
+      <p class="summary">누리호 체계종합기업인 한화에어로스페이스가 발사체 제작·운용 경험을 바탕으로 국내 민간 우주산업 핵심 주체로 자리매김하고 있다는 분석. 상업화까지는 시간이 더 필요하다는 평가.</p>
+      <div class="meta">스포츠서울 · 12-09 22:00</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">실적</span></div>
+      <table class="cal" style="margin:0;">
+        <tr><th>기간</th><th class="num">매출 컨센</th><th class="num">영업이익 컨센</th><th class="num">EPS 컨센</th><th class="num">목표주가</th></tr>
+        <tr><td>2026.12</td><td class="num">9.84조원</td><td class="num">1.39조원</td><td class="num">14,692원</td><td class="num">1,203,810원</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="ticker-group">
+    <div class="ticker-head"><span class="name">HD현대중공업</span><span class="code">329180 · KR</span></div>
+
+    <div class="card relevant">
+      <div class="tags"><span class="tag">산업</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://www.g-enews.com/view.php?ud=202612091849039369fbbec65dfb_1" target="_blank" rel="noopener">한국 핵추진 잠수함 2027년 닻 올린다…선체는 민간 경쟁·원자로는 정부</a><button type="button" class="copy" data-url="https://www.g-enews.com/view.php?ud=202612091849039369fbbec65dfb_1">🔗 복사</button>
+      <p class="summary">2027년 하반기 선체 건조 입찰에서 한화오션과 HD현대중공업이 경쟁할 것이라는 전망. 사업비 규모는 아직 공식 검토 단계지만, 성사되면 중장기 대형 수주로 이어질 수 있는 이슈다.</p>
+      <div class="meta">글로벌이코노믹 · 12-09 18:49</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">중립</span><span class="tag">AI·국방</span></div>
+      <a class="title" href="https://www.goodmorningcc.com/news/articleView.html?idxno=457447" target="_blank" rel="noopener">지상·해상·공중 무인전력을 하나로…현대로템 등 4개사 '국방 AI 동맹'</a><button type="button" class="copy" data-url="https://www.goodmorningcc.com/news/articleView.html?idxno=457447">🔗 복사</button>
+      <p class="summary">현대로템이 HD현대중공업·대한항공·NC AI와 '다영역 무인체계 AI 얼라이언스' 출범 업무협약을 체결. 아직 초기 단계 협약이라 즉각적인 매출 효과보다는 중장기 사업 포석 성격.</p>
+      <div class="meta">굿모닝충청 · 12-09 17:04</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">중립</span><span class="tag">주주환원</span></div>
+      <a class="title" href="https://vop.co.kr/A00001697970.html" target="_blank" rel="noopener">조선업 호황에 쌓이는 이익 엇갈린 주주환원 행보</a><button type="button" class="copy" data-url="https://vop.co.kr/A00001697970.html">🔗 복사</button>
+      <p class="summary">조선업 호황으로 실적이 쌓이는 가운데 HD현대중공업은 배당 확대, 삼성중공업은 자사주 소각, 한화오션은 주식 보상 방식으로 각기 다른 주주환원 전략을 택하고 있다는 분석.</p>
+      <div class="meta">민중의소리 · 12-09 12:56</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">실적</span></div>
+      <table class="cal" style="margin:0;">
+        <tr><th>기간</th><th class="num">매출 컨센</th><th class="num">영업이익 컨센</th><th class="num">EPS 컨센</th><th class="num">목표주가</th></tr>
+        <tr><td>2026.12</td><td class="num">6.37조원</td><td class="num">1.02조원</td><td class="num">7,876원</td><td class="num">562,522원</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="ticker-group">
+    <div class="ticker-head"><span class="name">오라클</span><span class="code">ORCL · US</span></div>
+
+    <div class="card relevant">
+      <div class="tags"><span class="tag neg">부정</span><span class="tag">⚠️ 감시포인트</span></div>
+      <a class="title" href="https://www.tikr.com/blog/some-banks-want-out-of-18-billion-oracle-data-center-loans-amd-has-a-50000-gpu-problem?ref=yahoofinance&tlnk=yf-261209-m8j68j4h&.tsrc=rss" target="_blank" rel="noopener">Some Banks Want Out of $18 Billion Oracle Data Center Loans. AMD Has a 50,000-GPU Problem</a><button type="button" class="copy" data-url="https://www.tikr.com/blog/some-banks-want-out-of-18-billion-oracle-data-center-loans-amd-has-a-50000-gpu-problem?ref=yahoofinance&tlnk=yf-261209-m8j68j4h&.tsrc=rss">🔗 복사</button>
+      <p class="summary">일부 은행이 오라클 데이터센터向 180억달러 규모 대출에서 빠지려 한다는 보도. <strong>⚠️ 감시포인트: $45~50B 자본조달(채권·ATM증자) 진행 상황 — 금융권 참여 의지가 약해지는 신호라 조달 비용·조건이 불리해질 가능성이 있다.</strong></p>
+      <div class="meta">TIKR via Yahoo · 12-09 15:21</div>
+    </div>
+
+    <div class="card relevant">
+      <div class="tags"><span class="tag">공시 연계 보도</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://247wallst.com/investing/2026/12/09/oracles-664-billion-backlog-isnt-ious-75-billion-is-already-prepaid-or-customer-supplied/?.tsrc=rss" target="_blank" rel="noopener">Oracle's $664 Billion Backlog Isn't IOUs—$75 Billion Is Already Prepaid or Customer-Supplied</a><button type="button" class="copy" data-url="https://247wallst.com/investing/2026/12/09/oracles-664-billion-backlog-isnt-ious-75-billion-is-already-prepaid-or-customer-supplied/?.tsrc=rss">🔗 복사</button>
+      <p class="summary">오라클의 수주잔고(RPO)가 6,640억달러에 달하며 이 중 750억달러는 이미 선수금 또는 고객 조달 형태로 확보돼 있다는 분석. <strong>⚠️ 감시포인트: RPO 전분기 대비 감소 여부 — 이번 기사만으로는 추세 확인이 안 되고, 12/14 실적에서 분기 비교로 확인될 예정.</strong></p>
+      <div class="meta">247wallst · 12-09 17:45</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">실적</span></div>
+      <table class="cal" style="margin:0;">
+        <tr><th>일자</th><th>시점</th><th class="num">EPS 컨센</th><th class="num">작년 동기</th></tr>
+        <tr><td>12-14(일)</td><td>장마감 후</td><td class="num">$1.56</td><td class="num">$1.95 <span class="down">(-20%)</span></td></tr>
+      </table>
+      <p class="summary" style="margin-top:8px;">EPS 컨센서스가 작년 동기 대비 역성장을 예상 중이다. 애널리스트 목표가는 $100(RBC)~$330(Citi 하향 전 기준)까지 극단적으로 엇갈려 있고 "센티먼트 맥시멈 네거티브"라는 평가(Jefferies)도 나온다 — <strong>⚠️ 감시포인트: OCI 성장률 50% 밑 둔화 여부·핵심 고객 계약 취소 뉴스는 이번 실적에서 함께 확인 필요.</strong></p>
+    </div>
+  </div>
+
+  <div class="ticker-group">
+    <div class="ticker-head"><span class="name">셰니어 에너지</span><span class="code">LNG · US</span></div>
+
+    <div class="card relevant">
+      <div class="tags"><span class="tag">산업</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://finance.yahoo.com/markets/stocks/articles/cheniere-energy-lng-joins-p-021713229.html?.tsrc=rss" target="_blank" rel="noopener">Cheniere Energy (LNG) Joins The S&amp;P 500 Index</a><button type="button" class="copy" data-url="https://finance.yahoo.com/markets/stocks/articles/cheniere-energy-lng-joins-p-021713229.html?.tsrc=rss">🔗 복사</button>
+      <p class="summary">셰니어에너지가 12월 21일 분기 리밸런싱에서 S&amp;P500에 신규 편입된다. 인덱스 추종 패시브 펀드의 매수 수요가 약 117억달러에 달할 것이라는 추정이 나온다 — 편입 효력 발생 전까지 수급상 호재.</p>
+      <div class="meta">Yahoo Finance · 12-05</div>
+    </div>
+
+    <div class="card relevant">
+      <div class="tags"><span class="tag neg">부정</span><span class="tag">⚠️ 감시포인트</span></div>
+      <a class="title" href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxPSUZaWWhjaVMxUUNaLXpjMlhPMi1hT1lZZzlETFE2V0FWOFZmbG9oaUZQdnJsa0ZST1ZvUUd0OHd5Sm5zTzEwa25meU9KajhaQjVRWDhlM1ZZWW5BLW1fR0ozaHpsSVVnM0UtbC15SENTVnZOSzdkNmpLdUZqRmNPRmVVdVJreTYyd1daSHBnWGpVVm0zeGhzR2xHMFBMMThOcFQ0cHlxbXNKdGt6TDZjQWg2RmpQV1Nja2tUVS1KRm9GN3FvRnl6WmZTV0pES0RVTU5Rc25UVjhkbVFlVGdiOW5mY2h3UTA?oc=5" target="_blank" rel="noopener">What Is the Significance of a Qatari LNG Tanker Blaze in the Strait of Hormuz for Gas Markets and Cheniere Energy?</a><button type="button" class="copy" data-url="https://news.google.com/rss/articles/CBMi5wFBVV95cUxPSUZaWWhjaVMxUUNaLXpjMlhPMi1hT1lZZzlETFE2V0FWOFZmbG9oaUZQdnJsa0ZST1ZvUUd0OHd5Sm5zTzEwa25meU9KajhaQjVRWDhlM1ZZWW5BLW1fR0ozaHpsSVVnM0UtbC15SENTVnZOSzdkNmpLdUZqRmNPRmVVdVJreTYyd1daSHBnWGpVVm0zeGhzR2xHMFBMMThOcFQ0cHlxbXNKdGt6TDZjQWg2RmpQV1Nja2tUVS1KRm9GN3FvRnl6WmZTV0pES0RVTU5Rc25UVjhkbVFlVGdiOW5mY2h3UTA?oc=5">🔗 복사</button>
+      <p class="summary">카타르 LNG 탱커가 호르무즈 해협에서 화재를 겪은 사건을 다룬 분석 기사. <strong>⚠️ 감시포인트: 호르무즈·중동 LNG 공급 정상화 여부 — 오히려 긴장이 지속되고 있다는 신호라 "예상보다 빠른 정상화"와는 반대 방향.</strong> 다만 아직 Cheniere 자체 물량 차질로 이어졌다는 내용은 없다.</p>
+      <div class="meta">Google News 경유 · 12-08 16:50</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">중립</span></div>
+      <p class="summary" style="margin-top:0;">나머지 두 감시포인트(장기 SPA 신규 체결·해지, $10B 자사주매입 진행 상황)는 이번 수집분에는 관련 기사가 없어 조용히 넘어간다 — 다음 실적(직전 리포트 10/29, EPS $3.62 vs 컨센 $4.20, -13.8%)은 이미 지난 회차에서 다룬 내용이라 반복하지 않는다.</p>
+    </div>
+  </div>
+
+  <div class="ticker-group">
+    <div class="ticker-head"><span class="name">로블록스</span><span class="code">RBLX · US</span></div>
+
+    <div class="card relevant">
+      <div class="tags"><span class="tag">애널리스트</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://www.tikr.com/blog/bank-of-americas-80-target-says-robloxs-selloff-went-too-far?ref=yahoofinance&tlnk=yf-261207-r6h4wmv2&.tsrc=rss" target="_blank" rel="noopener">Bank of America's $80 Target Says Roblox's Selloff Went Too Far</a><button type="button" class="copy" data-url="https://www.tikr.com/blog/bank-of-americas-80-target-says-robloxs-selloff-went-too-far?ref=yahoofinance&tlnk=yf-261207-r6h4wmv2&.tsrc=rss">🔗 복사</button>
+      <p class="summary">BofA가 로블록스를 매수로 전격 상향(목표가 $80)하며 "AI 게임 제작 도구가 공급 측 붐을 일으키는 틱톡 모먼트"라는 테제를 제시. 이후 모건스탠리도 목표가를 $50→$68로 올렸다. 한 주간 주가가 14% 넘게 오른 배경이다.</p>
+      <div class="meta">TIKR via Yahoo · 12-07 23:20</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">제품</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://www.tikr.com/blog/roblox-soars-7-as-ai-game-builder-hits-the-us-creation-should-live-in-the-3d-world?ref=yahoofinance&tlnk=yf-261208-vrxvvm52&.tsrc=rss" target="_blank" rel="noopener">Roblox Soars 7% as AI Game Builder Hits the US: Creation Should "Live in the 3D World"</a><button type="button" class="copy" data-url="https://www.tikr.com/blog/roblox-soars-7-as-ai-game-builder-hits-the-us-creation-should-live-in-the-3d-world?ref=yahoofinance&tlnk=yf-261208-vrxvvm52&.tsrc=rss">🔗 복사</button>
+      <p class="summary">AI 게임 빌더 기능이 미국에 정식 출시되며 BofA 상향 논리(AI 제작 도구 확산)가 실제 제품으로 확인되는 모습. 주가는 당일 7% 상승.</p>
+      <div class="meta">Yahoo Finance · 12-08</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">애널리스트</span><span class="tag neg">부정</span></div>
+      <a class="title" href="https://www.tikr.com/blog/is-bernstein-wrong-to-give-up-on-roblox-bank-of-america-just-set-an-80-target?ref=yahoofinance&tlnk=yf-261208-756wxx44&.tsrc=rss" target="_blank" rel="noopener">Is Bernstein Wrong to Give Up on Roblox? Bank of America Just Set an $80 Target</a><button type="button" class="copy" data-url="https://www.tikr.com/blog/is-bernstein-wrong-to-give-up-on-roblox-bank-of-america-just-set-an-80-target?ref=yahoofinance&tlnk=yf-261208-756wxx44&.tsrc=rss">🔗 복사</button>
+      <p class="summary">BofA와 달리 번스타인은 로블록스에 대한 긍정론을 접은 상태 — 상향론과 회의론이 동시에 나오는 구간. Stifel은 Hold·목표가 $50으로 보수적 커버리지를 개시했다.</p>
+      <div class="meta">TIKR via Yahoo · 12-08</div>
+    </div>
+  </div>
+
+  <div class="ticker-group">
+    <div class="ticker-head"><span class="name">마이크로비전</span><span class="code">MVIS · US</span></div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">사업</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://finance.yahoo.com/technology/ai/articles/microvision-expands-engagement-asia-pacific-142000436.html?.tsrc=rss" target="_blank" rel="noopener">MicroVision Expands Engagement for Asia-Pacific Robotaxi Program to Support Autonomous Mobility Deployment Starting in 2027</a><button type="button" class="copy" data-url="https://finance.yahoo.com/technology/ai/articles/microvision-expands-engagement-asia-pacific-142000436.html?.tsrc=rss">🔗 복사</button>
+      <p class="summary">마이크로비전이 아시아태평양 로보택시 프로그램 지원 범위를 확대, 2027년 자율주행 서비스 시작을 목표로 한다. 라이다 상업화 트랙레코드를 쌓아가는 흐름.</p>
+      <div class="meta">Yahoo Finance · 12-09 14:20</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">사업</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://finance.yahoo.com/technology/articles/microvision-expands-intelligent-transportation-deployment-142000089.html?.tsrc=rss" target="_blank" rel="noopener">MicroVision Expands Intelligent Transportation Deployment with Mesa Technologies for Automated Traffic Enforcement</a><button type="button" class="copy" data-url="https://finance.yahoo.com/technology/articles/microvision-expands-intelligent-transportation-deployment-142000089.html?.tsrc=rss">🔗 복사</button>
+      <p class="summary">Mesa Technologies와의 교통단속 자동화 라이다 배치 계약을 확대. 실제 고객 배치가 이어지고 있다는 점에서 매출 전환 가능성에 대한 참고 자료.</p>
+      <div class="meta">Yahoo Finance · 12-07 14:20</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">재무</span><span class="tag neg">부정</span></div>
+      <a class="title" href="https://finance.yahoo.com/markets/stocks/articles/microvision-announces-insider-led-market-140000537.html?.tsrc=rss" target="_blank" rel="noopener">MicroVision Announces Insider-Led, At-Market Common Stock Financing and Significant Balance Sheet Improvements</a><button type="button" class="copy" data-url="https://finance.yahoo.com/markets/stocks/articles/microvision-announces-insider-led-market-140000537.html?.tsrc=rss">🔗 복사</button>
+      <p class="summary">내부자 주도의 ATM(시장매출) 방식 증자를 통해 재무구조를 개선했다고 발표. 재무 안정성에는 도움이 되지만 기존 주주 희석 요인이라 중립~부정으로 본다.</p>
+      <div class="meta">Yahoo Finance · 11-23</div>
+    </div>
+  </div>
+
+  <div class="ticker-group">
+    <div class="ticker-head"><span class="name">아에바 테크놀로지스</span><span class="code">AEVA · US</span></div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">실적 후속</span><span class="tag pos">긍정</span></div>
+      <a class="title" href="https://finance.yahoo.com/markets/stocks/articles/aeva-technologies-inc-aeva-reports-234509956.html?.tsrc=rss" target="_blank" rel="noopener">Aeva Technologies, Inc. (AEVA) Reports Q3 Loss, Beats Revenue Estimates</a><button type="button" class="copy" data-url="https://finance.yahoo.com/markets/stocks/articles/aeva-technologies-inc-aeva-reports-234509956.html?.tsrc=rss">🔗 복사</button>
+      <p class="summary">3분기 매출은 컨센서스를 상회했지만 여전히 순손실 상태(11/4 발표, 지난 회차에서 다룬 내용). 이후 주가는 실적 발표 이후 33.5% 올랐고, 일부 애널리스트는 100%대 추가 상승 여력을 제시하는 등 투기적 기대가 커진 상태다.</p>
+      <div class="meta">Yahoo Finance · 11-04 (주가 반응은 이후 지속)</div>
+    </div>
+
+    <div class="card">
+      <div class="tags"><span class="tag">애널리스트</span><span class="tag">중립</span></div>
+      <a class="title" href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLWtpUUtsMHltLWlBWnBoU0xCVkdybGNwY3VwcElva2UyTUd4OGpoSnlYRDM2dldUTkhjblBHZklMZmdpc0lSVlVEZm9pUnkyZ1lmV0NLcl9fOXpvYVhWbjBISnpUcFBpNkdhNlJfQ1M0ei1uYVZEX1RpbjhIX0pTOEc3aVhvM3RXVXZCenJLRktUb0dzc2ZKVFVuNmN5VU1VUnQ0N1loNzk4NTI0OXZULTZvTFBjWm5qSFBV?oc=5" target="_blank" rel="noopener">Aeva Technologies (AEVA) Stock: A Hidden Value Trap? Unpacking the Risks and Rewards</a><button type="button" class="copy" data-url="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNLWtpUUtsMHltLWlBWnBoU0xCVkdybGNwY3VwcElva2UyTUd4OGpoSnlYRDM2dldUTkhjblBHZklMZmdpc0lSVlVEZm9pUnkyZ1lmV0NLcl9fOXpvYVhWbjBISnpUcFBpNkdhNlJfQ1M0ei1uYVZEX1RpbjhIX0pTOEc3aVhvM3RXVXZCenJLRktUb0dzc2ZKVFVuNmN5VU1VUnQ0N1loNzk4NTI0OXZULTZvTFBjWm5qSFBV?oc=5">🔗 복사</button>
+      <p class="summary">목표가 상향 보도와 함께 "밸류 트랩일 수 있다"는 경계론도 나온다 — 실적 대비 주가가 이미 많이 선반영됐다는 지적.</p>
+      <div class="meta">GuruFocus · 12-07</div>
+    </div>
+  </div>
+
+  <footer>
+    stock-morning-bot · 출처 링크는 각 기사·공시의 원문으로 연결됩니다.
+  </footer>
+</div>
+<script data-copylinks>
+(function () {
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; },
+        function () { return fallback(text); });
+    }
+    return Promise.resolve(fallback(text));
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button.copy[data-url]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var url = b.getAttribute('data-url');
+    copy(url).then(function (ok) {
+      if (!ok) { window.prompt('링크를 복사하세요', url); return; }
+      b.textContent = '✓ 복사됨'; b.classList.add('done');
+      setTimeout(function () { b.textContent = '🔗 복사'; b.classList.remove('done'); }, 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>
