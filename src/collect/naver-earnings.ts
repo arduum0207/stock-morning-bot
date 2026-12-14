@@ -8,9 +8,13 @@
  *
  * 한국은 정확한 "다음 실적일"이 공개되지 않으므로 eventDate=null, period(예 "2026.06")로 표기.
  * 매출/영업이익 단위는 억원.
+ *
+ * 직전 실행 때 저장한 컨센서스(state.consensus)를 `prev` 로 붙여 변화량을 보여줄 수 있게 한다.
+ * (스냅샷 저장은 run.ts 가 out/state-next.json 에 모아서 한다)
  */
 import type { WatchTicker, EarningsEvent, CollectResult, Collector } from '../types';
 import { fetchJson, log } from './common';
+import { prevConsensus } from './context';
 
 interface FinanceCell {
   value?: string;
@@ -93,6 +97,7 @@ const naverEarnings: Collector = async (tickers: WatchTicker[]): Promise<Collect
         unit: '억원',
         operatingProfitEstimated: op,
         targetPrice,
+        prev: prevConsensus(code),
       });
     } catch (e) {
       log('naver-earn', `${t.name} 실패: ${(e as Error).message}`);

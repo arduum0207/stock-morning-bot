@@ -8,9 +8,12 @@
     "gate": "tsx src/gate.ts",
     "commands": "NODE_USE_ENV_PROXY=1 tsx src/commands.ts",
     "collect": "NODE_USE_ENV_PROXY=1 tsx src/collect/run.ts",
+    "render": "tsx src/render.ts",
     "send-text": "NODE_USE_ENV_PROXY=1 tsx src/send-text.ts",
     "send": "NODE_USE_ENV_PROXY=1 tsx src/send.ts",
-    "typecheck": "tsc --noEmit"
+    "save-state": "tsx src/save-state.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
   },
   "dependencies": {
     "dotenv": "^16.4.5"

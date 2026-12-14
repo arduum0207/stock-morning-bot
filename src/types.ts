@@ -16,6 +16,12 @@ export interface WatchTicker {
    * 자동 이름이 이상하게 검색될 때만 손으로 적는다. 예: "Aeva Technologies"
    */
   enName?: string;
+  /**
+   * KR 뉴스 제목 필터용 별칭. 네이버 검색은 본문에만 이름이 나오는 기사까지 잔뜩 주므로
+   * **제목에 종목명(또는 별칭)이 있는 기사만** 남긴다. 예: SK하이닉스 → ["하이닉스"]
+   * 비워두면 이름 그대로 + 영문 접두(SK·HD·LG 등)를 뗀 이름을 자동으로 쓴다.
+   */
+  aliases?: string[];
 }
 
 export interface Watchlist {
@@ -30,6 +36,8 @@ export interface Watchlist {
 }
 
 export interface NewsItem {
+  /** collected.json 안에서의 짧은 참조 ID (예 "n12"). brief.json 이 이걸로 기사를 가리킨다. */
+  id?: string;
   ticker: string;
   market: Market;
   source: string;
@@ -40,6 +48,8 @@ export interface NewsItem {
 }
 
 export interface Filing {
+  /** 참조 ID (예 "f3"). */
+  id?: string;
   ticker: string;
   market: Market;
   source: string;
@@ -47,9 +57,55 @@ export interface Filing {
   title: string;
   url: string;
   filedAt: string;
+  /** KR: 직전 영업일 이후 접수된 "새 공시"면 true. */
+  isNew?: boolean;
+  /** KR: 중요도 1(핵심: 주요사항·공급계약·잠정실적 등) / 2(정기·IR 등) / 3(기타). 낮을수록 중요. */
+  priority?: 1 | 2 | 3;
+  /** KR: 공시 분류 라벨 (예 "공급계약", "잠정실적"). */
+  category?: string | null;
+  /** KR: DART 원문에서 뽑은 핵심 항목 ("계약금액(원): 1,234,000,000" 같은 줄). 새·핵심 공시 몇 건만. */
+  details?: string[] | null;
+  /** KR: 원문의 "기타 투자판단 관련 중요사항" 앞부분. */
+  excerpt?: string | null;
+}
+
+/** 증권사 리포트 1건 (KR, 네이버 리서치 종목분석). */
+export interface ResearchReport {
+  id?: string;
+  ticker: string;
+  /** 네이버 리서치 ID (숫자). */
+  researchId: number;
+  broker: string;
+  title: string;
+  /** YYYY-MM-DD */
+  date: string;
+  url: string;
+  opinion?: string | null;
+  /** 목표가(원). 리포트에 없으면 null. */
+  goalPrice?: number | null;
+  /** 같은 증권사의 직전 목표가(원). 모르면 null. */
+  prevGoalPrice?: number | null;
+  /** 직전 대비 목표가 변화: up/down/same, 직전을 모르면 null. */
+  goalChange?: 'up' | 'down' | 'same' | null;
+  /** 작성일 기준 주가(원). */
+  priceAtWrite?: number | null;
+  /** 지난 실행 이후(또는 직전 영업일 이후) 새로 나온 리포트면 true. */
+  isNew: boolean;
+}
+
+/** 전날 저장해 둔 KR 컨센서스 스냅샷. 변화량 표시에 쓴다. */
+export interface ConsensusSnapshot {
+  /** 스냅샷을 찍은 날(KST, YYYY-MM-DD). */
+  asOf: string;
+  period?: string | null;
+  targetPrice?: number | null;
+  epsEstimated?: number | null;
+  operatingProfitEstimated?: number | null;
+  revenueEstimated?: number | null;
 }
 
 export interface EarningsEvent {
+  id?: string;
   ticker: string;
   market: Market;
   /** US: 실제 발표(예정)일. KR: null — 네이버가 정확한 실적일을 주지 않음(추정 분기만). */
@@ -73,6 +129,8 @@ export interface EarningsEvent {
   operatingProfitEstimated?: number | null;
   /** 목표주가 컨센서스(KR, 원). */
   targetPrice?: number | null;
+  /** KR: 직전 실행 때 저장한 컨센서스. 변화량 = 지금 값 - 이 값. 첫 실행이면 null. */
+  prev?: ConsensusSnapshot | null;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -88,6 +146,7 @@ export type MarketScope =
   | 'global'; // 그 밖의 세계적으로 중요한 뉴스
 
 export interface MarketNewsItem {
+  id?: string;
   scope: MarketScope;
   source: string;
   title: string;
@@ -120,6 +179,7 @@ export type Importance = 'high' | 'medium' | 'low';
 
 /** 경제지표 발표 일정·결과 (미국 CPI, 한국 수출 등). */
 export interface EconomicEvent {
+  id?: string;
   /** KST 기준 발표 날짜. (소스는 ET 기준이라 수집기가 변환해 넣는다) */
   date: string;
   /** KST 기준 시각 "21:30". 시각 없는(하루 종일) 이벤트는 null. */
@@ -138,6 +198,7 @@ export interface EconomicEvent {
  * 발표가 끝난 건을 목록에서 지워 버리면 "어제 그래서 어떻게 나왔는데?" 를 영영 말 못 한다.
  */
 export interface MajorEarnings {
+  id?: string;
   symbol: string;
   name: string;
   eventDate: string;
@@ -169,11 +230,22 @@ export interface Collected {
   news: NewsItem[];
   filings: Filing[];
   earnings: EarningsEvent[];
+  /** KR 증권사 리포트 (네이버 리서치). */
+  research: ResearchReport[];
   /** 종목과 무관한 시장 전체 재료. 브리핑 맨 앞 섹션에 쓴다. */
   market: MarketOverview;
+  /** 이번 수집의 기준 시각들. */
+  meta?: {
+    /** KR 뉴스를 이 시각 이후 것만 남겼다 (= 지난 실행 시각, 없으면 직전 영업일 아침). */
+    newsSince: string;
+    /** 이 날짜(KST) 이후 접수된 공시·리포트를 "새 것"으로 표시했다 (= 직전 영업일). */
+    newSinceDate: string;
+    /** 지난 상태를 어디서 읽었나: branch / local / none */
+    stateSource: string;
+  };
 }
 
-export type CollectResult = Partial<Pick<Collected, 'news' | 'filings' | 'earnings'>> & {
+export type CollectResult = Partial<Pick<Collected, 'news' | 'filings' | 'earnings' | 'research'>> & {
   market?: Partial<MarketOverview>;
 };
 

@@ -9,6 +9,7 @@
  * 2) GitHub Pages 에 올리고 "📖 브리핑 열기" 버튼 메시지로 보낸다 (publish.ts)
  *    — 텔레그램 첨부 미리보기는 JS 를 안 돌려서 복사 버튼이 안 먹기 때문. 인앱 브라우저에선 된다.
  * 3) 올리기가 실패하면 예전처럼 HTML 파일을 첨부로 보낸다 (복사 버튼은 안 먹지만 내용은 본다).
+ * 4) 발송 성공 후 다음 실행용 상태(out/state-next.json)를 확정 저장한다 (state.ts). 실패해도 발송엔 영향 없음.
  */
 import { config } from 'dotenv';
 config();
@@ -18,6 +19,7 @@ import { basename } from 'node:path';
 import { addCopyLinks } from './copy-links';
 import { publishToPages } from './publish';
 import { sendDocument, sendMessage } from './telegram';
+import { saveState } from './state';
 
 async function main() {
   const file = process.argv[2];
@@ -38,10 +40,20 @@ async function main() {
     console.warn('⚠️ GitHub Pages 업로드 실패 → HTML 첨부로 대신 보냄:', (e as Error).message);
     await sendDocument(file, caption);
     console.log(`✅ 텔레그램 전송 완료(첨부): ${file}`);
+    persistState();
     return;
   }
   await sendMessage(caption, { inlineKeyboard: [[{ text: '📖 브리핑 열기', url }]] });
   console.log(`✅ 텔레그램 전송 완료(링크): ${url}`);
+  persistState();
+}
+
+function persistState() {
+  try {
+    console.log(`🗂 ${saveState()}`);
+  } catch (e) {
+    console.warn('⚠️ 상태 저장 실패(다음 실행이 조금 더 넓은 범위를 다시 볼 뿐):', (e as Error).message);
+  }
 }
 
 main().catch((e) => {

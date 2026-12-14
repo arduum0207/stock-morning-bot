@@ -33,8 +33,9 @@ Claude Code의 **예약 작업**으로 돌아갑니다. 비용은 **각자 자�
  [예약 루틴 매일 아침 실행 — Anthropic 클라우드]
         │
         ├─ 1. npm run collect      뉴스·공시·실적 수집 → out/collected.json
-        ├─ 2. Claude(구독)가 요약·정렬 → 예쁜 HTML 생성
-        └─ 3. npm run send         텔레그램으로 HTML 첨부 전송
+        ├─ 2. Claude(구독)가 고르고 요약 → 짧은 out/brief.json
+        ├─ 3. npm run render       brief.json → 예쁜 HTML (코드가 그림 → 사용량 절약)
+        └─ 4. npm run send         텔레그램으로 전송 (+ 다음 실행용 상태 저장)
                                           │
                                           ▼
                               📱 내 텔레그램에 도착
@@ -206,7 +207,8 @@ cp watchlist.example.json watchlist.json   # 종목 편집 (이미 watchlist.jso
 npm run collect           # out/collected.json 생성 확인
 npm run send out/collected.json "테스트"   # 텔레그램 도착 확인(아무 파일이나 첨부 테스트)
 ```
-> HTML 생성은 원래 Claude가 하는 단계라, 로컬에선 `collect` 와 `send`(전송 경로)만 확인하면 충분합니다.
+> 렌더러 확인: `out/brief.json` 에 `{"signal":"테스트"}` 만 넣고 `npm run render` → `out/brief-<날짜>.html` 을 브라우저로 열어 보면 됩니다.
+> 회귀 테스트: `npm test` (네트워크 불필요). 상태를 브랜치에 올리지 않으려면 `STATE_PUSH=0`.
 
 ---
 
@@ -238,5 +240,6 @@ npm run send out/collected.json "테스트"   # 텔레그램 도착 확인(아�
 
 - 수집 소스 추가/수정: [`src/collect/`](src/collect/) — 각 파일이 독립 수집기. `run.ts` 의 `collectors` 에 등록.
 - 발송 방식 변경: [`src/telegram.ts`](src/telegram.ts) (`sendDocument`/`sendMessage`).
-- 브리핑 디자인: [`templates/sample-brief.html`](templates/sample-brief.html) 을 고치면 에이전트가 그 톤을 따릅니다.
+- 브리핑 디자인: [`src/render.ts`](src/render.ts) 의 CSS·조각 함수를 고칩니다 (에이전트는 HTML 을 쓰지 않음).
+- 상태(지난 실행 시각·전날 컨센서스·리포트 목표가)는 `bot-state` 브랜치에 자동 저장됩니다. 지우면 다음 실행이 "직전 영업일 기준"으로 다시 시작할 뿐입니다.
 - 매일 절차: [`ROUTINE.md`](ROUTINE.md).

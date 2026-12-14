@@ -3,8 +3,12 @@
 이 파일은 **Claude Code 예약 루틴**이 매일 실행할 작업 절차다.
 `/schedule` 로 루틴을 만들 때, 프롬프트에 **"ROUTINE.md 를 읽고 그대로 수행하라"** 라고 적으면 된다.
 
-> 핵심 원칙: **요약과 HTML 생성은 너(에이전트, 구독)가 직접** 한다.
+> 핵심 원칙: **고르고 요약·해석하는 건 너(에이전트, 구독)가 직접** 한다.
 > 외부 LLM API(`ANTHROPIC_API_KEY` 등)를 호출하지 마라 — 종량 과금이 발생한다.
+>
+> **사용량 원칙: HTML 은 네가 쓰지 않는다.** 너는 짧은 `out/brief.json`(요약·태그·왜 중요한지 + 항목 id)만 쓰고,
+> `npm run render` 가 지표·표·컨센서스·리포트·새 공시·URL·제목·날짜를 전부 그린다.
+> URL·제목·숫자를 JSON 에 다시 베껴 쓰지 마라 — `ref` 로 id 만 가리키면 된다.
 
 ---
 
@@ -54,19 +58,34 @@ npm run commands
 ```bash
 npm run collect
 ```
-→ `out/collected.json` 생성. 출력 로그로 뉴스/공시/실적 건수를 확인한다.
+→ `out/collected.json` 생성. 출력 로그로 뉴스/공시/실적/리포트 건수를 확인한다.
 일부 수집기가 실패(키 없음 등)해도 정상이다. 전부 0건이면 5단계의 "특이사항 없음"으로 간다.
+- 첫 줄 `🕒 상태:` 가 **지난 실행 시각**을 알려준다. KR 뉴스는 그 이후 기사만, 공시·리포트는 직전 영업일 이후가 "새 것"이다.
+  (상태는 `bot-state` 브랜치에 저장된다 — 처음이거나 못 읽으면 `none` 이고 "직전 영업일 06:00 이후"로 동작. 정상.)
 
 ### 2. collected.json 읽기
-`out/collected.json` 구조:
-- `news[]`   : `{ ticker, market, source, title, url, publishedAt, summary }`
-- `filings[]`: `{ ticker, market, source, formType, title, url, filedAt }`
-- `earnings[]`: `{ ticker, market, eventDate, eps/revenue Estimated/Actual, surprisePercent }`
+`out/collected.json` 구조 — **모든 항목에 짧은 `id` 가 있다**(뉴스 `n12`, 공시 `f3`, 리포트 `r2`, 시장뉴스 `m5`,
+경제지표 `e4`, 대형주 실적 `x1`). brief.json 에서 이 id 로 가리킨다.
+- `news[]`   : `{ id, ticker, market, source, title, url, publishedAt, summary }`
+  KR 뉴스는 이미 **제목에 종목명이 있는 것 + 지난 실행 이후 것**만 남아 있다(종목당 최대 30건, 최신순).
+- `filings[]`: `{ id, ticker, market, source, formType, title, url, filedAt, isNew, priority, category, details, excerpt }`
+  KR(DART)은 **`isNew:true`(직전 영업일 이후 접수) → `priority`(1 핵심 / 2 보통 / 3 기타) 순**으로 정렬돼 있다.
+  priority 1 = 공급계약·잠정실적·증자·사채·자사주·합병·지분취득·배당·조회공시·리스크 등.
+  새·핵심 공시 몇 건은 **`details`** 에 DART 원문에서 뽑은 숫자가 들어 있다
+  (예: `"계약금액(원) | 1,234,000,000,000"`, `"3. 계약상대 | GE"`, 잠정실적은 `"[열] 구분 | 당기실적 | 전기실적 … (단위: 조원)"` 다음 줄에
+  `"매출액 | 당해실적 | 195.25 | 171.50 | 13.85 | …"`). 요약에 이 숫자를 써라 — **매출액 대비 %, 상대방, 전년비** 가 핵심이다.
+  `[기재정정]` 공시는 정정 전/후 값이 함께 온다(뒤쪽이 정정 후).
+- `research[]`: `{ id, ticker, broker, title, date, opinion, goalPrice, prevGoalPrice, goalChange, isNew, url }`
+  KR 증권사 리포트(네이버 리서치). `goalChange` = 같은 증권사 직전 목표가 대비 up/down/same.
+  **새 리포트(`isNew`)는 렌더러가 자동으로 표로 그린다** — 의미 있는 것(목표가 변경·의견 변경·실적 전망 변화)만 카드로 골라 해석을 붙여라.
+- `earnings[]`: `{ id, ticker, market, eventDate, eps/revenue Estimated/Actual, surprisePercent }`
+  KR 은 추가로 `period`·`targetPrice`·`operatingProfitEstimated` 와 **`prev`(지난 실행의 컨센서스)** — 변화량은 렌더러가 자동 표시한다.
   `epsActual` 이 차 있으면 **이미 발표된 결과**, 비어 있으면 **앞으로의 일정**이다.
   `surprisePercent` 는 컨센 대비 서프라이즈 %. **적자 예상 종목(MVIS·INVZ·AEVA·NBIS 등)은 null** 이다 —
   퍼센트가 -900% 처럼 튀어서 거짓말이 되기 때문. 그땐 EPS 절대값 차이로 말한다.
   ⚠️ **적자 종목은 EPS 가 덜 마이너스일수록 좋은 것**이다. 부호에 속지 마라 —
   `epsActual:-0.12 / epsEstimated:-0.67` 은 "적자폭을 컨센보다 크게 줄였다(상회)" 지 미스가 아니다.
+- `meta`: `{ newsSince, newSinceDate, stateSource }` — 이번 수집의 기준 시각.
 - `market`   : **종목과 무관한 시장 전체 재료** (브리핑 맨 앞 섹션용)
   - `market.news[]`         : `{ scope, source, title, url, publishedAt, summary, keyword }`
     `scope` = `macro`(금리·물가·환율) / `policy`(정책·규제·정치) / `industry`(업황) / `global`(그 외)
@@ -92,10 +111,8 @@ npm run collect
 #### 3-0. 시장 개요 — **브리핑 맨 앞에 온다**
 보유 종목 얘기를 하기 전에, 시장 전체를 먼저 짚는다. `market` 필드로 아래 4블록을 만든다.
 
-1. **시장 지표 스트립** — `market.indices` 를 한 줄로. 코스피·코스닥·원달러·미국채10년·S&P500·나스닥 순,
-   그 뒤에 WTI·금·VIX·장단기 금리차. **금리차가 마이너스(역전)면 반드시 짚어라.**
-   유가가 크게 움직인 날(±2% 이상)은 헤드라인에서 원인을 함께 짚는다.
-   등락률에 한국식 색(상승=빨강, 하락=파랑)을 입힌다. 값이 없는 지표는 그냥 뺀다.
+1. **시장 지표 스트립** — **렌더러가 `market.indices` 로 자동으로 그린다**(순서·색·FRED 기준일·금리차 "역전" 표시 포함).
+   너는 `market.note` 한 줄만: **금리차가 마이너스(역전)면 반드시 짚고**, 유가가 크게 움직인 날(±2% 이상)은 원인을 함께 짚는다.
 2. **오늘의 시장 헤드라인 3~5개** — `market.news` 에서 고른다. 기준:
    - 세계적으로 중요한 사건 / 매크로 변동(금리·물가·환율·유가) / 금융시장에 영향을 줄 정책·정치
      변화 / 산업 생태계(반도체·AI·에너지 등) 지형 변화 — 이 넷 중 하나에 해당할 것.
@@ -143,50 +160,99 @@ npm run collect
 
 #### 3-1. 종목별 큐레이션
 - **종목별로 묶는다.** 종목 안에서 같은 사건의 중복 기사는 1개로 합친다.
-- 종목당 **중요한 것 위주로 3~5개**만. 단순 시세 반복·홍보성 기사는 버린다.
+- 종목당 **중요한 것 위주로 3~5개**만. 단순 시세 반복·홍보성·제목에만 이름이 스친 기사는 버린다.
 - 각 항목에 **한국어 1~2문장 요약**을 단다 (원문 제목이 영어면 핵심을 한국어로).
-- **영향 분류**: 긍정/부정/중립. 공시는 `공시` 태그.
-- 보유 종목에 직접 영향이 큰 항목은 **상단·강조(relevant)**.
+- **영향 분류**: 긍정/부정/중립 (`impact: pos/neg/neu`).
+- 보유 종목에 직접 영향이 큰 항목은 **강조(`relevant:true`)**.
 - 맨 위에 **오늘의 한 줄 시그널**(전체 흐름 요약)을 만든다.
+- **KR 새 공시**: `isNew && priority 1` 은 렌더러가 카드(원문 숫자 포함)로 자동으로 그린다. 그중 해석이 필요한 것
+  (큰 공급계약, 잠정실적 서프라이즈, 증자·CB 희석 등)은 **네가 `ref` 로 골라 요약·why 를 붙여라** — 그러면 자동 카드는 빠지고 네 카드로 대체된다.
+- **KR 리포트·컨센서스**: 목표가 상향/하향(`goalChange`)과 `prev` 대비 컨센 변화가 있으면 종목 `note` 한 줄로 해석한다
+  (예: "키움 목표가 30만→27만 하향, 4Q 영업이익 컨센도 1% 하락 — 메모리 가격 눈높이 조정").
+
+#### 3-1b. 종목별 "어제·오늘 뉴스" 웹 검색 — **종목당 최대 1회**
+수집기가 놓치는 기사(통신사 속보·해외 보도·애널리스트 코멘트)를 보강한다. 사용량 관리를 위해 **종목당 1회까지만** 쓴다.
+- 검색어 예: `"{종목명} 뉴스 {어제 M월 D일} {오늘 M월 D일}"` (US 는 `"{영문명} stock news {어제} {오늘}"`).
+- **어제·오늘 날짜의 기사만** 쓴다. 날짜를 확인 못 하면 버린다. `news[]` 에 이미 있는 사건이면 추가하지 않는다.
+- 찾은 기사는 `ref` 없이 `url`·`title`·`source`·`date` 를 직접 적은 항목으로 넣는다 (URL 은 검색 결과의 실제 원문 주소만).
+- 수집 재료가 충분하고(그 종목 핵심 기사 3건 이상) 새로 알 게 없어 보이면 **검색을 건너뛰어도 된다.**
+- 시장 개요용 웹서치(3-0, 1~2회)와는 별개다.
 
 #### 3-2. 감시포인트(watchPoints) 우선 확인
 - `watchlist.json`에서 종목에 `watchPoints`(문자열 배열)가 있으면, 그 종목의 `news[]`/`filings[]`를 **그 항목들과 먼저 대조**한다. 이건 사용자가 MONEY_PROJECT `/intel` 논지 모니터에 등록해 둔 손절/재검토 트리거(가격이 아니라 펀더멘털 기준)와 동일하다.
-- 매칭되는 기사가 있으면 `relevant` + 어떤 watchPoint와 관련되는지 한 줄 명시(예: "⚠️ 감시포인트: RPO 감소 여부 — 관련 기사").
-- `collected.json`에 watchPoints 관련 기사가 전혀 없으면, **그 종목에 한해서만** 가볍게 웹서치 1~2회로 보강 확인한다(예: `"{회사명} {watchPoint 핵심어} news"`). 찾은 게 있으면 카드로 추가, 없으면 굳이 "특이사항 없음"을 매번 쓰지 않아도 된다 — 매칭 안 된 watchPoint는 조용히 넘어간다.
-- watchPoints가 없는 종목(005930·000660·NBIS·MVIS·INVZ·AEVA)은 기존 방식 그대로, 보강 검색 없이 진행한다.
+- 매칭되는 기사가 있으면 `relevant:true` + `watch: "<그 감시포인트>"` 를 넣는다(렌더러가 "⚠️ 감시포인트: …" 줄로 그린다).
+- `collected.json`에 watchPoints 관련 기사가 전혀 없으면, 3-1b 의 종목 웹 검색 1회에 **watchPoint 핵심어를 섞어** 확인한다(예: `"{회사명} {watchPoint 핵심어} news {어제} {오늘}"`). 그래도 부족하면 **이 종목만 1회 더**(최대 2회) 허용. 찾은 게 있으면 카드로 추가(`watch` 에 해당 감시포인트), 없으면 굳이 "특이사항 없음"을 매번 쓰지 않아도 된다 — 매칭 안 된 watchPoint는 조용히 넘어간다.
+- watchPoints가 없는 종목은 3-1b 의 1회 검색만 쓴다.
 - 실적(earnings) 표기 — **`epsActual` 유무로 갈린다:**
   - **US, 이미 발표됨(`epsActual` 있음)**: 결과 + 의미를 3-0 (a) 와 같은 기준으로 쓴다.
     보유 종목이니 한 걸음 더 들어간다 — **왜 이 숫자가 내 포지션에 중요한지**,
     그리고 `watchPoints` 가 있는 종목이면 **그 항목이 실적으로 확인됐는지/깨졌는지**를 명시한다
     (예: "⚠️ 감시포인트: RPO 전분기 대비 감소 — 이번 실적에서 확인됨").
     EPS만으론 얕으니 그 종목 `news[]`·`filings[]` 에서 가이던스·세그먼트 매출을 찾아 붙인다.
-  - **US, 예정(`epsActual` 없음)**: `eventDate`(발표 예정일) + EPS/매출 컨센 — 임박한 것만.
-  - KR: `eventDate`는 null이다. `period`(예 "2026.06") + 컨센서스(매출·영업이익·EPS, **단위 `unit`="억원"** → 조 단위로 환산해 보여주면 가독성↑) + `targetPrice`(목표주가, 원).
+  - **US, 예정(`epsActual` 없음)**: 발표 예정일·컨센 줄은 렌더러가 (14일 이내면) 자동으로 그린다. 너는 필요할 때 `note` 로 기대 포인트만.
+  - KR: 컨센서스(목표가·영업이익·매출·EPS)와 **전 실행 대비 변화량은 렌더러가 자동으로** 그린다. 숫자를 다시 쓰지 말고, 변화가 의미 있으면 `note` 로 해석만.
 
-### 4. HTML 생성
-`out/brief-<YYYY-MM-DD>.html` 로 저장한다. 규칙:
-- **`templates/sample-brief.html` 과 같은 톤·구조**로 만든다 (그 파일을 먼저 읽어 스타일을 맞춰라).
-- **순서: ① 오늘의 한 줄 → ② 시장 개요(3-0의 4블록) → ③ 종목별 섹션.** 시장 개요가 종목보다 앞이다.
-- **100% 자체완결형**: 외부 CSS/JS/폰트/이미지 금지. 모든 스타일은 `<style>` 인라인, 스크립트는 `<script>` 인라인.
-- **모든 제목은 실제 원문 URL 로 링크** (`collected.json` 의 `url`). `target="_blank" rel="noopener"`.
-- **HTML 에 링크 복사 버튼을 직접 넣지 않는다** — `npm run send` 가 모든 `a.title` 옆에 "🔗 복사" 버튼을 자동으로 넣고,
-  브리핑을 GitHub Pages(공개, URL 랜덤)에 올려 "📖 브리핑 열기" 링크로 보낸다
-  (텔레그램 첨부 뷰어는 JS 를 안 돌려 복사가 안 되기 때문). 제목 링크는 반드시 `class="title"` 이어야 버튼이 붙는다.
-- 한국식 등락 색: 상승/긍정=빨강, 하락/부정=파랑, 중립=회색.
-- 날짜·종목 수를 헤더에 표기.
+### 4. brief.json 작성 → HTML 렌더
+**HTML 을 직접 쓰지 않는다.** `out/brief.json` 에 아래 형식으로 **고른 것과 해석만** 쓴다. 그다음:
+```bash
+npm run render
+```
+→ `out/brief-<YYYY-MM-DD>.html` 과 (telegram 필드가 있으면) `out/telegram.txt` 생성. 마지막 줄이 HTML 경로다.
+`⚠️` 경고(없는 ref 등)가 나오면 brief.json 을 고쳐 다시 돌린다. `❌` 면 JSON 형식 오류 — 고쳐서 다시.
+
+```json
+{
+  "signal": "오늘의 한 줄 (전체 흐름)",
+  "telegram": "📈 <시장 한 줄> · 오늘 <N>건 — 삼성: <핵심1> / ORCL: <핵심2>",
+  "market": {
+    "note": "지표 스트립 아래 한 줄 (선택: 금리차 역전·유가 급변 원인 등)",
+    "headlines": [
+      { "ref": "m3", "summary": "2~3문장 요약", "why": "왜 중요한지 → 삼성전자·SK하이닉스", "impact": "pos", "tags": ["매크로"], "relevant": true }
+    ],
+    "econ":     [ { "ref": "e2", "note": "(선택) 발표치 해석 / MoM·YoY 합친 설명" } ],
+    "earnings": [ { "ref": "x1", "why": "그래서 무슨 의미인지 한 줄 (발표된 건 필수)" }, { "ref": "x4" } ]
+  },
+  "tickers": [
+    {
+      "ticker": "005930",
+      "note": "(선택) 종목 한 줄: 컨센·목표가 변화 해석, 실적 의미",
+      "items": [
+        { "ref": "f1", "summary": "1~2문장 (공시 details 의 숫자 활용)", "why": "…", "impact": "pos", "relevant": true },
+        { "ref": "n7", "summary": "…", "impact": "neg", "tags": ["반도체"] },
+        { "url": "https://…", "title": "웹검색 기사 제목", "source": "연합뉴스", "date": "2026-12-15", "summary": "…", "impact": "neu" }
+      ]
+    },
+    { "ticker": "ORCL", "items": [ { "ref": "n40", "summary": "…", "watch": "RPO(잔여 수주잔고) 전분기 대비 감소 여부", "relevant": true } ] }
+  ]
+}
+```
+규칙:
+- `ref` 는 collected.json 의 id. `summary` 는 필수. `impact` = `pos`/`neg`/`neu`. 나머지는 선택.
+- `market.econ` 을 **생략하면** importance 순 상위 5개를 자동으로 그린다(해석 없이). 고를 땐 3~6개.
+- `market.earnings` 를 **생략하면** 발표 4·예정 4건을 자동으로(의미 줄 없이). **발표된 대형주가 있으면 직접 골라 `why` 를 붙여라** (3-0 (a)).
+- 시장 지표 스트립, KR 컨센서스·변화량, 새 리포트 표, 새 핵심 공시 카드, US 실적 일정은 **자동**이다 — 적지 않는다.
+- 재료가 없는 종목은 `tickers` 에서 빼면 된다(푸터에 "특이사항 없음"으로 모인다).
+- 순서·디자인·색(상승=빨강/하락=파랑)·링크 복사 버튼은 렌더러·`npm run send` 가 처리한다.
+  디자인을 바꾸려면 `src/render.ts` 를 고친다 (`templates/sample-brief.html` 은 예전 레퍼런스로만 남아 있다).
 
 ### 5. 텔레그램 발송 — 요약 한 줄 먼저, 그다음 HTML
-유저가 첨부를 안 열어도 한눈에 보게, **짧은 요약을 먼저** 보내고 HTML을 첨부한다.
+유저가 첨부를 안 열어도 한눈에 보게, **짧은 요약을 먼저** 보내고 HTML을 보낸다.
 ```bash
-npm run send-text "📈 <시장 한 줄> · 오늘 <N>건 — 삼성: <핵심1> / NVDA: <핵심2>"
+npm run send-text -- --file out/telegram.txt
 npm run send out/brief-<YYYY-MM-DD>.html "📈 오늘의 종목 브리핑 · <월/일>"
 ```
-- 요약 한 줄은 **시장 한 줄(지수·최대 이슈) + 종목별 가장 중요한 것만** 추려 1줄로
+- 요약 한 줄(`telegram`)은 **시장 한 줄(지수·최대 이슈) + 종목별 가장 중요한 것만** 추려 1줄로
   (parse_mode=HTML, `<b>` 등만 허용, `<`·`>`는 `&lt;`·`&gt;`).
-- 종목 재료가 0건이어도 **시장 개요가 있으면 HTML을 만들어 보낸다**(시장 섹션만 담아서).
+- 종목 재료가 0건이어도 **시장 개요가 있으면 brief.json 을 만들어 보낸다**(시장 섹션만 담아서).
   종목·시장 모두 0건일 때만 HTML 없이 `npm run send-text "📭 오늘은 보유 종목 관련 특이사항이 없습니다."` 만 보낸다.
 
-### 6. 마무리
+### 6. 마무리 — 상태 저장
+`npm run send` 가 성공하면 다음 실행용 상태(지난 실행 시각·컨센서스·리포트 목록)를 `bot-state` 브랜치에 자동 저장한다
+(로그 `🗂 상태 저장: …`). **텍스트만 보낸 날(재료 0건)에는 직접 저장한다:**
+```bash
+npm run save-state
+```
+(이미 저장돼 있으면 아무것도 안 한다. push 가 막혀도 브리핑엔 영향 없다 — 다음 실행이 직전 영업일 기준으로 조금 더 넓게 볼 뿐.)
 세션 로그에 보낸 항목 수와 HTML 경로를 남긴다. `out/` 은 커밋하지 않는다(.gitignore).
 
 ---
@@ -194,3 +260,5 @@ npm run send out/brief-<YYYY-MM-DD>.html "📈 오늘의 종목 브리핑 · <�
 ## 실패 대응
 - `npm run collect` 가 throw → watchlist.json / 환경변수 / 네트워크 allowlist 를 점검(README 트러블슈팅 참고). 그래도 안 되면 그 사실을 텔레그램으로 1줄 알린다.
 - 텔레그램 전송 실패 → `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` 와 `api.telegram.org` allowlist 확인.
+- `npm run render` 가 계속 실패 → brief.json 을 최소형(`{"signal":"…"}`)으로 줄여 다시 돌린다.
+  그것도 안 되면(렌더러 버그) **그날만** 예전처럼 HTML 을 직접 써서 보낸다 — 브리핑이 안 나가는 것보다 낫다.

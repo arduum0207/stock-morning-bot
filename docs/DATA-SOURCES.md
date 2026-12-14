@@ -7,9 +7,10 @@
 
 | 수집기 | 소스 | 키 | 비고 |
 |---|---|---|---|
-| `dart` | DART OpenAPI | `DART_API_KEY` | KR 공시 |
-| `naver-news` | 네이버 검색 API | `NAVER_CLIENT_ID/SECRET` | KR 종목 뉴스 |
-| `naver-earnings` | m.stock.naver.com | 불필요 | KR 실적 컨센서스 |
+| `dart` | DART OpenAPI `list.json` + `document.xml` | `DART_API_KEY` | KR 공시 + 새·핵심 공시 원문 숫자 |
+| `naver-news` | 네이버 검색 API | `NAVER_CLIENT_ID/SECRET` | KR 종목 뉴스 (100건×최대 4쪽) |
+| `naver-earnings` | m.stock.naver.com | 불필요 | KR 실적 컨센서스·목표가 컨센 |
+| `naver-research` | m.stock.naver.com `integration` + `api/research/company/{id}` | 불필요 | KR 증권사 리포트·목표가 |
 | `sec` | SEC EDGAR | 불필요(UA 필요) | US 공시 |
 | `rss` | Yahoo Finance RSS | 불필요 | US 종목 뉴스 |
 | `google-news` | Google News RSS 검색 | 불필요 | US 종목 뉴스 보강 — 애널리스트 목표가·소형주 |
@@ -27,7 +28,8 @@
 |---|---|---|
 | FRED | 120 req/min, **일일 한도 없음**, 유료 티어 자체가 없음 | 아침 3콜 |
 | Finnhub | 60 calls/min, 일일 캡 명시 없음 | 아침 1콜 |
-| 네이버 | 일 25,000회 | 아침 20콜 안팎 |
+| 네이버 검색 | 일 25,000회 | 아침 30콜 안팎 (KR 종목당 최대 4쪽 + 시장 키워드) |
+| DART | 일 20,000회 | 아침 종목당 1콜 + 원문 최대 6콜 (+ corpCode 1콜, 캐시되면 0) |
 
 다른 프로젝트와 키를 공유해도 무방한 수준. 단, 상시 폴링하는 프로젝트와 같은 키를 쓰면
 같은 분(minute)에 겹쳐 429 가 날 수 있다.
@@ -142,3 +144,26 @@ category 전체 목록은 잘못된 값을 넣으면 에러 메시지가 알려�
   해외지수 엔드포인트를 아직 못 찾았다. 보유 종목 구성상 붙이면 값어치가 있다.
 - **경제지표 중요도**: 우리가 이름으로 매기는 방식이라 완벽하지 않다.
   FMP Starter(월 $25 안팎)를 쓰면 등급 포함 캘린더가 열린다.
+
+## 함정 — 네이버 종목 뉴스 (2026-12 실측)
+
+- `sort=date` 100건이 대형주는 **몇 시간치**밖에 안 된다(삼성전자: 200건 전부가 당일분). 예전 15건으로는
+  아침 브리핑이 "새벽 기사 몇 개"만 봤다 → 100건 × 최대 4쪽, 지난 실행 시각보다 오래된 기사가 나오면 멈춘다.
+- 검색은 본문 매칭이라 **제목에 종목명이 없는 기사가 85~95%** 였다(시황·테마·타 종목 기사). 제목 필터 필수.
+  `SK하이닉스` → `하이닉스` 처럼 영문 접두를 뗀 별칭은 자동, 그 밖의 약칭은 watchlist 의 `aliases`.
+
+## 함정 — DART 공시 목록
+
+- 대형주는 `임원ㆍ주요주주특정증권등소유상황보고서` 가 **2주에 60건 이상**이다(삼성전자 실측). 예전
+  `page_count=20` 으로는 유상증자·타법인 취득 같은 핵심 공시가 목록 밖으로 밀려났다 → 100건 받고 그 보고서는 버린다.
+- `list.json` 에 거래소 공시(단일판매ㆍ공급계약·잠정실적·조회공시)도 함께 온다. 구조화 API 는 주요사항보고서
+  일부에만 있어서, 금액·상대방·잠정실적 숫자는 `document.xml`(ZIP 안 HTML/XML 1개)을 표 단위로 파싱해 뽑는다
+  (OpenDartReader `document()` 와 같은 엔드포인트). 원문은 `charset=euc-kr` 라고 써 있어도 실제는 UTF-8 인 경우가 많다.
+- `corpCode.xml`(압축 1.5MB+)은 프록시에서 **중간에 끊기는 일이 잦다** → 한 번 찾은 고유번호는 `bot-state` 에 캐시.
+
+## 네이버 리서치 (리포트·목표가)
+
+- `finance.naver.com/research/…` 목록 페이지는 네트워크 정책상 막혀 있다. 대신
+  `m.stock.naver.com/api/stock/{code}/integration` 의 `researches`(종목별 최신 5건)와
+  `m.stock.naver.com/api/research/company/{id}` 의 `goalPrice`·`opinion`·`priceAtWriteDate` 를 쓴다.
+- 목표가 변경은 "같은 증권사의 직전 리포트" 대비로 판단한다. 최신 5건 밖의 과거 리포트는 `bot-state` 에 쌓아 둔 것으로 비교.
