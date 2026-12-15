@@ -1,0 +1,194 @@
+{
+  "lastRunAt": "2026-12-15T22:11:00.227Z",
+  "consensus": {
+    "329180": {
+      "asOf": "2026-12-16",
+      "period": "2026.12",
+      "targetPrice": 562522,
+      "epsEstimated": 7876,
+      "operatingProfitEstimated": 10223,
+      "revenueEstimated": 63677
+    },
+    "005930": {
+      "asOf": "2026-12-16",
+      "period": "2026.12",
+      "targetPrice": 460000,
+      "epsEstimated": 15236,
+      "operatingProfitEstimated": 1285445,
+      "revenueEstimated": 2196090
+    },
+    "000660": {
+      "asOf": "2026-12-16",
+      "period": "2026.12",
+      "targetPrice": 2920952,
+      "epsEstimated": 115246,
+      "operatingProfitEstimated": 1035253,
+      "revenueEstimated": 1281021
+    },
+    "012450": {
+      "asOf": "2026-12-16",
+      "period": "2026.12",
+      "targetPrice": 1189000,
+      "epsEstimated": 14692,
+      "operatingProfitEstimated": 13922,
+      "revenueEstimated": 98426
+    }
+  },
+  "consensusBase": {},
+  "reports": {
+    "329180": [
+      {
+        "researchId": 98090,
+        "broker": "유안타증권",
+        "date": "2026-11-12",
+        "goalPrice": 643000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97243,
+        "broker": "DS투자증권",
+        "date": "2026-10-29",
+        "goalPrice": 600000,
+        "opinion": "매수"
+      },
+      {
+        "researchId": 97231,
+        "broker": "대신증권",
+        "date": "2026-10-29",
+        "goalPrice": 540000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97224,
+        "broker": "미래에셋증권",
+        "date": "2026-10-29",
+        "goalPrice": 570000,
+        "opinion": "매수"
+      },
+      {
+        "researchId": 97219,
+        "broker": "SK증권",
+        "date": "2026-10-29",
+        "goalPrice": 640000,
+        "opinion": "매수"
+      }
+    ],
+    "005930": [
+      {
+        "researchId": 98746,
+        "broker": "키움증권",
+        "date": "2026-12-14",
+        "goalPrice": 270000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97570,
+        "broker": "iM증권",
+        "date": "2026-11-04",
+        "goalPrice": 370000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97383,
+        "broker": "미래에셋증권",
+        "date": "2026-10-30",
+        "goalPrice": 400000,
+        "opinion": "매수"
+      },
+      {
+        "researchId": 97370,
+        "broker": "교보증권",
+        "date": "2026-10-30",
+        "goalPrice": 500000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97363,
+        "broker": "하나증권",
+        "date": "2026-10-30",
+        "goalPrice": 480000,
+        "opinion": "Buy"
+      }
+    ],
+    "000660": [
+      {
+        "researchId": 97571,
+        "broker": "iM증권",
+        "date": "2026-11-04",
+        "goalPrice": 2300000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97256,
+        "broker": "하나증권",
+        "date": "2026-10-29",
+        "goalPrice": 3600000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97251,
+        "broker": "교보증권",
+        "date": "2026-10-29",
+        "goalPrice": 4000000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97245,
+        "broker": "유안타증권",
+        "date": "2026-10-29",
+        "goalPrice": 3700000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97241,
+        "broker": "SK증권",
+        "date": "2026-10-29",
+        "goalPrice": 4000000,
+        "opinion": "매수"
+      }
+    ],
+    "012450": [
+      {
+        "researchId": 98621,
+        "broker": "한화투자증권",
+        "date": "2026-12-02",
+        "goalPrice": 1300000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97914,
+        "broker": "DS투자증권",
+        "date": "2026-11-09",
+        "goalPrice": 1250000,
+        "opinion": "매수"
+      },
+      {
+        "researchId": 97361,
+        "broker": "유안타증권",
+        "date": "2026-10-30",
+        "goalPrice": 1480000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97344,
+        "broker": "한화투자증권",
+        "date": "2026-10-30",
+        "goalPrice": 1300000,
+        "opinion": "Buy"
+      },
+      {
+        "researchId": 97336,
+        "broker": "미래에셋증권",
+        "date": "2026-10-30",
+        "goalPrice": 1150000,
+        "opinion": "매수"
+      }
+    ]
+  },
+  "corpCodes": {
+    "329180": "01390344",
+    "005930": "00126380",
+    "000660": "00164779",
+    "012450": "00126566"
+  }
+}
