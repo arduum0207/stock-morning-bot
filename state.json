@@ -1,8 +1,8 @@
 {
-  "lastRunAt": "2026-12-16T22:07:00.221Z",
+  "lastRunAt": "2026-12-17T22:06:56.546Z",
   "consensus": {
     "329180": {
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "period": "2026.12",
       "targetPrice": 562522,
       "epsEstimated": 7876,
@@ -10,7 +10,7 @@
       "revenueEstimated": 63677
     },
     "005930": {
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "period": "2026.12",
       "targetPrice": 460000,
       "epsEstimated": 15236,
@@ -18,7 +18,7 @@
       "revenueEstimated": 2196090
     },
     "000660": {
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "period": "2026.12",
       "targetPrice": 2920952,
       "epsEstimated": 115246,
@@ -26,7 +26,7 @@
       "revenueEstimated": 1281021
     },
     "012450": {
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "period": "2026.12",
       "targetPrice": 1189000,
       "epsEstimated": 14692,
@@ -36,7 +36,7 @@
   },
   "consensusBase": {
     "329180": {
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "period": "2026.12",
       "targetPrice": 562522,
       "epsEstimated": 7876,
@@ -44,7 +44,7 @@
       "revenueEstimated": 63677
     },
     "005930": {
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "period": "2026.12",
       "targetPrice": 460000,
       "epsEstimated": 15236,
@@ -52,7 +52,7 @@
       "revenueEstimated": 2196090
     },
     "000660": {
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "period": "2026.12",
       "targetPrice": 2920952,
       "epsEstimated": 115246,
@@ -60,7 +60,7 @@
       "revenueEstimated": 1281021
     },
     "012450": {
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "period": "2026.12",
       "targetPrice": 1189000,
       "epsEstimated": 14692,
@@ -107,6 +107,20 @@
       }
     ],
     "005930": [
+      {
+        "researchId": 98824,
+        "broker": "DS투자증권",
+        "date": "2026-12-17",
+        "goalPrice": 530000,
+        "opinion": "매수"
+      },
+      {
+        "researchId": 98822,
+        "broker": "하나증권",
+        "date": "2026-12-17",
+        "goalPrice": 400000,
+        "opinion": "Buy"
+      },
       {
         "researchId": 98746,
         "broker": "키움증권",
