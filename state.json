@@ -1,8 +1,8 @@
 {
-  "lastRunAt": "2026-12-22T22:07:00.973Z",
+  "lastRunAt": "2026-12-23T22:07:03.087Z",
   "consensus": {
     "329180": {
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "period": "2026.12",
       "targetPrice": 562522,
       "epsEstimated": 7876,
@@ -10,15 +10,15 @@
       "revenueEstimated": 63677
     },
     "005930": {
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "period": "2026.12",
       "targetPrice": 460000,
-      "epsEstimated": 15236,
-      "operatingProfitEstimated": 1277851,
-      "revenueEstimated": 2189168
+      "epsEstimated": 15146,
+      "operatingProfitEstimated": 1274280,
+      "revenueEstimated": 2185311
     },
     "000660": {
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "period": "2026.12",
       "targetPrice": 2920952,
       "epsEstimated": 115246,
@@ -26,7 +26,7 @@
       "revenueEstimated": 1281021
     },
     "012450": {
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "period": "2026.12",
       "targetPrice": 1189000,
       "epsEstimated": 14692,
@@ -36,7 +36,7 @@
   },
   "consensusBase": {
     "329180": {
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "period": "2026.12",
       "targetPrice": 562522,
       "epsEstimated": 7876,
@@ -44,7 +44,7 @@
       "revenueEstimated": 63677
     },
     "005930": {
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "period": "2026.12",
       "targetPrice": 460000,
       "epsEstimated": 15236,
@@ -52,7 +52,7 @@
       "revenueEstimated": 2189168
     },
     "000660": {
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "period": "2026.12",
       "targetPrice": 2920952,
       "epsEstimated": 115246,
@@ -60,7 +60,7 @@
       "revenueEstimated": 1281021
     },
     "012450": {
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "period": "2026.12",
       "targetPrice": 1189000,
       "epsEstimated": 14692,
@@ -107,6 +107,13 @@
       }
     ],
     "005930": [
+      {
+        "researchId": 98886,
+        "broker": "IBK투자증권",
+        "date": "2026-12-23",
+        "goalPrice": 350000,
+        "opinion": "매수"
+      },
       {
         "researchId": 98824,
         "broker": "DS투자증권",
