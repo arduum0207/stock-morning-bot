@@ -1,8 +1,8 @@
 {
-  "lastRunAt": "2026-12-27T22:06:58.000Z",
+  "lastRunAt": "2026-12-28T22:06:56.696Z",
   "consensus": {
     "329180": {
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "period": "2026.12",
       "targetPrice": 562522,
       "epsEstimated": 7876,
@@ -10,7 +10,7 @@
       "revenueEstimated": 63677
     },
     "005930": {
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "period": "2026.12",
       "targetPrice": 460000,
       "epsEstimated": 15146,
@@ -18,7 +18,7 @@
       "revenueEstimated": 2178605
     },
     "000660": {
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "period": "2026.12",
       "targetPrice": 2920952,
       "epsEstimated": 115246,
@@ -26,7 +26,7 @@
       "revenueEstimated": 1281021
     },
     "012450": {
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "period": "2026.12",
       "targetPrice": 1189000,
       "epsEstimated": 14692,
@@ -36,7 +36,7 @@
   },
   "consensusBase": {
     "329180": {
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-28",
       "period": "2026.12",
       "targetPrice": 562522,
       "epsEstimated": 7876,
@@ -44,7 +44,7 @@
       "revenueEstimated": 63677
     },
     "005930": {
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-28",
       "period": "2026.12",
       "targetPrice": 460000,
       "epsEstimated": 15146,
@@ -52,7 +52,7 @@
       "revenueEstimated": 2178605
     },
     "000660": {
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-28",
       "period": "2026.12",
       "targetPrice": 2920952,
       "epsEstimated": 115246,
@@ -60,7 +60,7 @@
       "revenueEstimated": 1281021
     },
     "012450": {
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-28",
       "period": "2026.12",
       "targetPrice": 1189000,
       "epsEstimated": 14692,
@@ -107,6 +107,13 @@
       }
     ],
     "005930": [
+      {
+        "researchId": 98925,
+        "broker": "iM증권",
+        "date": "2026-12-28",
+        "goalPrice": 290000,
+        "opinion": "Buy"
+      },
       {
         "researchId": 98886,
         "broker": "IBK투자증권",
@@ -165,6 +172,13 @@
       }
     ],
     "000660": [
+      {
+        "researchId": 98927,
+        "broker": "하나증권",
+        "date": "2026-12-28",
+        "goalPrice": 2800000,
+        "opinion": "Buy"
+      },
       {
         "researchId": 97571,
         "broker": "iM증권",
