@@ -1,8 +1,8 @@
 {
-  "lastRunAt": "2026-12-28T22:06:56.696Z",
+  "lastRunAt": "2026-12-29T22:06:59.679Z",
   "consensus": {
     "329180": {
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "period": "2026.12",
       "targetPrice": 562522,
       "epsEstimated": 7876,
@@ -10,23 +10,23 @@
       "revenueEstimated": 63677
     },
     "005930": {
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "period": "2026.12",
-      "targetPrice": 460000,
+      "targetPrice": 456190,
       "epsEstimated": 15146,
-      "operatingProfitEstimated": 1268190,
-      "revenueEstimated": 2178605
+      "operatingProfitEstimated": 1264336,
+      "revenueEstimated": 2174942
     },
     "000660": {
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "period": "2026.12",
       "targetPrice": 2920952,
       "epsEstimated": 115246,
-      "operatingProfitEstimated": 1035253,
-      "revenueEstimated": 1281021
+      "operatingProfitEstimated": 1033650,
+      "revenueEstimated": 1279123
     },
     "012450": {
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "period": "2026.12",
       "targetPrice": 1189000,
       "epsEstimated": 14692,
@@ -36,7 +36,7 @@
   },
   "consensusBase": {
     "329180": {
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "period": "2026.12",
       "targetPrice": 562522,
       "epsEstimated": 7876,
@@ -44,7 +44,7 @@
       "revenueEstimated": 63677
     },
     "005930": {
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "period": "2026.12",
       "targetPrice": 460000,
       "epsEstimated": 15146,
@@ -52,7 +52,7 @@
       "revenueEstimated": 2178605
     },
     "000660": {
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "period": "2026.12",
       "targetPrice": 2920952,
       "epsEstimated": 115246,
@@ -60,7 +60,7 @@
       "revenueEstimated": 1281021
     },
     "012450": {
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "period": "2026.12",
       "targetPrice": 1189000,
       "epsEstimated": 14692,
@@ -107,6 +107,13 @@
       }
     ],
     "005930": [
+      {
+        "researchId": 98946,
+        "broker": "교보증권",
+        "date": "2026-12-29",
+        "goalPrice": 500000,
+        "opinion": "Buy"
+      },
       {
         "researchId": 98925,
         "broker": "iM증권",
