@@ -1,6 +1,40 @@
 {
-  "lastRunAt": "2026-12-29T22:06:59.679Z",
+  "lastRunAt": "2026-12-30T22:06:58.605Z",
   "consensus": {
+    "329180": {
+      "asOf": "2026-12-31",
+      "period": "2026.12",
+      "targetPrice": 562522,
+      "epsEstimated": 7876,
+      "operatingProfitEstimated": 10223,
+      "revenueEstimated": 63677
+    },
+    "005930": {
+      "asOf": "2026-12-31",
+      "period": "2026.12",
+      "targetPrice": 456190,
+      "epsEstimated": 15146,
+      "operatingProfitEstimated": 1263875,
+      "revenueEstimated": 2171609
+    },
+    "000660": {
+      "asOf": "2026-12-31",
+      "period": "2026.12",
+      "targetPrice": 2920952,
+      "epsEstimated": 115246,
+      "operatingProfitEstimated": 1033650,
+      "revenueEstimated": 1279123
+    },
+    "012450": {
+      "asOf": "2026-12-31",
+      "period": "2026.12",
+      "targetPrice": 1189000,
+      "epsEstimated": 14692,
+      "operatingProfitEstimated": 13922,
+      "revenueEstimated": 98426
+    }
+  },
+  "consensusBase": {
     "329180": {
       "asOf": "2026-12-30",
       "period": "2026.12",
@@ -27,40 +61,6 @@
     },
     "012450": {
       "asOf": "2026-12-30",
-      "period": "2026.12",
-      "targetPrice": 1189000,
-      "epsEstimated": 14692,
-      "operatingProfitEstimated": 13922,
-      "revenueEstimated": 98426
-    }
-  },
-  "consensusBase": {
-    "329180": {
-      "asOf": "2026-12-29",
-      "period": "2026.12",
-      "targetPrice": 562522,
-      "epsEstimated": 7876,
-      "operatingProfitEstimated": 10223,
-      "revenueEstimated": 63677
-    },
-    "005930": {
-      "asOf": "2026-12-29",
-      "period": "2026.12",
-      "targetPrice": 460000,
-      "epsEstimated": 15146,
-      "operatingProfitEstimated": 1268190,
-      "revenueEstimated": 2178605
-    },
-    "000660": {
-      "asOf": "2026-12-29",
-      "period": "2026.12",
-      "targetPrice": 2920952,
-      "epsEstimated": 115246,
-      "operatingProfitEstimated": 1035253,
-      "revenueEstimated": 1281021
-    },
-    "012450": {
-      "asOf": "2026-12-29",
       "period": "2026.12",
       "targetPrice": 1189000,
       "epsEstimated": 14692,
@@ -107,6 +107,13 @@
       }
     ],
     "005930": [
+      {
+        "researchId": 98965,
+        "broker": "신한투자증권",
+        "date": "2026-12-30",
+        "goalPrice": 320000,
+        "opinion": "매수"
+      },
       {
         "researchId": 98946,
         "broker": "교보증권",
@@ -179,6 +186,13 @@
       }
     ],
     "000660": [
+      {
+        "researchId": 98964,
+        "broker": "신한투자증권",
+        "date": "2026-12-30",
+        "goalPrice": 1900000,
+        "opinion": "매수"
+      },
       {
         "researchId": 98927,
         "broker": "하나증권",
