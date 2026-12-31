@@ -1,6 +1,40 @@
 {
-  "lastRunAt": "2026-12-30T22:06:58.605Z",
+  "lastRunAt": "2026-12-31T22:06:56.441Z",
   "consensus": {
+    "329180": {
+      "asOf": "2027-01-01",
+      "period": "2026.12",
+      "targetPrice": 562522,
+      "epsEstimated": 7876,
+      "operatingProfitEstimated": 10223,
+      "revenueEstimated": 63677
+    },
+    "005930": {
+      "asOf": "2027-01-01",
+      "period": "2026.12",
+      "targetPrice": 450000,
+      "epsEstimated": 15146,
+      "operatingProfitEstimated": 1262875,
+      "revenueEstimated": 2170704
+    },
+    "000660": {
+      "asOf": "2027-01-01",
+      "period": "2026.12",
+      "targetPrice": 2868571,
+      "epsEstimated": 115246,
+      "operatingProfitEstimated": 1032937,
+      "revenueEstimated": 1278058
+    },
+    "012450": {
+      "asOf": "2027-01-01",
+      "period": "2026.12",
+      "targetPrice": 1189000,
+      "epsEstimated": 14692,
+      "operatingProfitEstimated": 13922,
+      "revenueEstimated": 98426
+    }
+  },
+  "consensusBase": {
     "329180": {
       "asOf": "2026-12-31",
       "period": "2026.12",
@@ -27,40 +61,6 @@
     },
     "012450": {
       "asOf": "2026-12-31",
-      "period": "2026.12",
-      "targetPrice": 1189000,
-      "epsEstimated": 14692,
-      "operatingProfitEstimated": 13922,
-      "revenueEstimated": 98426
-    }
-  },
-  "consensusBase": {
-    "329180": {
-      "asOf": "2026-12-30",
-      "period": "2026.12",
-      "targetPrice": 562522,
-      "epsEstimated": 7876,
-      "operatingProfitEstimated": 10223,
-      "revenueEstimated": 63677
-    },
-    "005930": {
-      "asOf": "2026-12-30",
-      "period": "2026.12",
-      "targetPrice": 456190,
-      "epsEstimated": 15146,
-      "operatingProfitEstimated": 1264336,
-      "revenueEstimated": 2174942
-    },
-    "000660": {
-      "asOf": "2026-12-30",
-      "period": "2026.12",
-      "targetPrice": 2920952,
-      "epsEstimated": 115246,
-      "operatingProfitEstimated": 1033650,
-      "revenueEstimated": 1279123
-    },
-    "012450": {
-      "asOf": "2026-12-30",
       "period": "2026.12",
       "targetPrice": 1189000,
       "epsEstimated": 14692,
